@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Guedes;Luiz Antonio;;;
+FN:Luiz Antonio Guedes
+ORG:Guedes & Advogados
+TITLE:Advogado tributarista
+TEL;TYPE=WORK,VOICE:+551148636944
+EMAIL;TYPE=WORK:contato@guedeseadvogados.com.br
+URL:https://luizantonioguedes.github.io/
+ADR;TYPE=WORK:;;Av. Brigadeiro Faria Lima\, 1.461\, 4º andar\, Pinheiros;São Paulo;SP;01451-001;Brasil
+ADR;TYPE=WORK:;;Av. da Paz\, 1864\, 4º andar\, sala 404\, Centro;Maceió;AL;57020-440;Brasil
+END:VCARD

@@ -53,8 +53,8 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin
 .bio{color:var(--soft);margin:8px auto 0;font-size:15px;max-width:34ch}
 .bio strong{color:var(--ink)}
 .tools{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-.tools button{font:600 14px Manrope,sans-serif;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .2s,background .3s}
-.tools button:hover{transform:translateY(-2px)}
+.tools button,.tools .tbtn{font:600 14px Manrope,sans-serif;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .2s,background .3s}
+.tools button:hover,.tools .tbtn:hover{transform:translateY(-2px)}
 .tools button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .rise{animation:rise .8s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -94,9 +94,9 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin
 .tp .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--gold);font-size:17px}
 .tp b{font-size:15px;line-height:1.25}
 .tp span{font-size:13px;color:var(--soft);line-height:1.4;margin-top:-6px}
-.hero{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:20px;background:light-dark(#f2f6fb,#0d2a4b);border:1.5px solid var(--acc);transition:transform .25s var(--ease)}
+.hero{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--acc);transition:transform .25s var(--ease)}
 .hero:hover{transform:translateY(-3px)}
-.hero .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--acc);color:var(--onacc);font-size:20px;flex:none}
+.hero .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--acc);font-size:20px;flex:none}
 .hero .tx{display:flex;flex-direction:column}
 .hero em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
 .hero b{font-size:17px;line-height:1.25}
@@ -175,10 +175,27 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin
 
 <section class="wrap" style="margin-top:28px">
   <div class="tools" style="margin-top:0">
-    <button id="vcard" type="button"><i class="fa-regular fa-address-card"></i>Salvar contato</button>
+    <a id="vcard" class="tbtn" href="contato.vcf"><i class="fa-regular fa-address-card"></i>Salvar contato</a>
     <button id="share" type="button"><i class="fa-solid fa-arrow-up-from-bracket"></i><span>Compartilhar esta página</span></button>
   </div>
 </section>
+<style>
+.sh{position:fixed;inset:0;background:rgba(5,15,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sh.on{display:flex}
+.sh>div{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sh b{display:block;font-size:17px}
+.sh input{width:100%;margin:12px 0;font:16px Manrope,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--tint);color:var(--ink)}
+.sh .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh .r a,.sh .r button{height:48px;border-radius:14px;font:700 15px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer}
+.sh .r a{background:var(--wa);color:#fff;border-color:var(--wa)}
+.sh .x{margin-top:12px;width:100%;background:none;border:0;color:var(--soft);font:600 14px Manrope,sans-serif;height:40px;cursor:pointer}
+</style>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-label="Compartilhar"><div>
+  <b>Compartilhar esta página</b>
+  <input id="shu" readonly>
+  <div class="r"><button id="shc" type="button"><i class="fa-regular fa-copy"></i>Copiar link</button><a id="shw" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a></div>
+  <button class="x" id="shx" type="button">Fechar</button>
+</div></div>
 <footer class="wrap foot">
   <a class="mail" href="mailto:contato@guedeseadvogados.com.br">contato@guedeseadvogados.com.br</a><br>
   Guedes &amp; Advogados · CNPJ 57.957.134/0001-12
@@ -198,19 +215,24 @@ const T=[
  ['fa-solid fa-briefcase','Trabalhista','Demandas trabalhistas de empresas e trabalhadores','uma questão trabalhista.',1],
 ];
 const P=['fa-solid fa-user-tie','Sou advogado ou contador e quero propor parceria','Indicações e atuação conjunta em todo o Brasil','Olá, Dr. Luiz Antonio! Sou advogado(a) ou contador(a) e gostaria de conversar sobre parceria.'];
-const H=`<a class="hero rise" style="animation-delay:.45s" href="${wa(base+'negociação de dívidas da empresa com a Receita Federal e a PGFN (transação tributária).')}" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-handshake"></i></span><span class="tx"><em>Principal atuação</em><b>Dívidas com a Receita e PGFN</b><span>Transação tributária e parcelamentos de débitos federais da empresa</span></span><i class="fa-solid fa-arrow-right go"></i></a>`;
+const H=`<a class="hero rise" style="animation-delay:.45s" href="${wa(base+'negociação de dívidas da empresa com a Receita Federal e a PGFN (transação tributária).')}" target="_blank" rel="noopener"><span class="ic"><i class="fa-solid fa-handshake"></i></span><span class="tx"><b>Dívidas com a Receita e PGFN</b><span>Transação tributária e parcelamentos de débitos federais da empresa</span></span><i class="fa-solid fa-arrow-right go"></i></a>`;
 document.getElementById('topics').innerHTML=H+T.map(([i,t,d,m,w],k)=>`<a class="tp rise${w?' wide':''}" style="animation-delay:${.5+k*.06}s" href="${wa(base+m)}" target="_blank" rel="noopener"><span class="ic"><i class="${i}"></i></span>${w?`<span class="tx"><b>${t}</b><span>${d}</span></span>`:`<b>${t}</b><span>${d}</span>`}</a>`).join('')+
 `<a class="tp wide rise" style="animation-delay:.9s" href="${wa(P[3])}" target="_blank" rel="noopener"><span class="ic"><i class="${P[0]}"></i></span><span class="tx"><b>${P[1]}</b><span>${P[2]}</span></span></a>`;
 
 const toast=m=>{let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:9;transition:opacity .4s;max-width:90vw;text-align:center';document.body.appendChild(e)}e.textContent=m;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)};
+const URL0='https://luizantonioguedes.github.io/';
+const sh=document.getElementById('sh'),shu=document.getElementById('shu');
+shu.value=URL0;document.getElementById('shw').href='https://wa.me/?text='+encodeURIComponent('Luiz Antonio Guedes, advogado tributarista: '+URL0);
 document.getElementById('share').addEventListener('click',async()=>{
-  const url=location.href.split('#')[0];
-  try{if(navigator.share){await navigator.share({title:'Luiz Antonio Guedes',url});return}}catch(e){}
-  try{await navigator.clipboard.writeText(url);toast('Link copiado')}catch(e){toast(url)}
+  if(navigator.share){try{await navigator.share({title:'Luiz Antonio Guedes',text:'Luiz Antonio Guedes, advogado tributarista',url:URL0});return}catch(e){if(e&&e.name==='AbortError')return}}
+  sh.classList.add('on');
 });
-document.getElementById('vcard').addEventListener('click',()=>{
-  const v=['BEGIN:VCARD','VERSION:3.0','N:Guedes;Luiz Antonio;;;','FN:Luiz Antonio Guedes','ORG:Guedes & Advogados','TITLE:Advogado tributarista','TEL;TYPE=WORK,VOICE:+551148636944','EMAIL;TYPE=WORK:contato@guedeseadvogados.com.br','URL:https://guedeseadvogados.com.br/','ADR;TYPE=WORK:;;Av. da Paz, 1864, 4º andar, sala 404, Centro;Maceió;AL;57020-440;Brasil','END:VCARD'].join('\r\n');
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Luiz-Antonio-Guedes.vcf';document.body.appendChild(a);a.click();a.remove();toast('Contato gerado')}catch(e){toast('Disponível na versão publicada')}
+document.getElementById('shx').addEventListener('click',()=>sh.classList.remove('on'));
+sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});
+document.getElementById('shc').addEventListener('click',async()=>{
+  let ok=false;try{await navigator.clipboard.writeText(URL0);ok=true}catch(e){}
+  if(!ok){try{shu.focus();shu.select();shu.setSelectionRange(0,999);ok=document.execCommand('copy')}catch(e){}}
+  toast(ok?'Link copiado':'Toque e segure o link para copiar');
 });
 }
 </script>
